@@ -587,6 +587,7 @@
       var url = API_URL + '?action=' + encodeURIComponent(action);
       if (payload !== undefined && payload !== null) {
         if (typeof payload === 'object') {
+          url += '&data=' + encodeURIComponent(JSON.stringify(payload));
           for (var key in payload) {
             if (payload.hasOwnProperty(key)) {
               var val = payload[key];
